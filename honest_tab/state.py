@@ -31,11 +31,7 @@ class State(rx.State):
     # Iterate through the list to find the matching order
     for i, order in enumerate(self.orders):
       if order.order_id == order_id:
-        # We need to create a copy or modify the object. 
-        # Since these are Reflex Base objects, modifying the attribute works,
-        # but to trigger a state update for the specific list item, 
-        # it is often safer to replace the item or trigger a list reassignment.
-        
+  
         # Convert boolean back to string to match current Order model definition
         order.served = "true" if is_served else ""
         
