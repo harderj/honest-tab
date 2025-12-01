@@ -1,4 +1,3 @@
-
 from datetime import datetime
 import asyncio
 from typing import Any, Dict, List, Optional
@@ -22,6 +21,23 @@ class State(rx.State):
   custom_item_price: str
   orders: List[Order]
   cancel_redirect: bool
+
+  @rx.event
+  def toggle_served(self, order_id: str, is_served: bool):
+    """
+    Updates the served status of an order in memory.
+    Note: This currently only updates the local state, not the CSV/Sheet.
+    """
+    # Iterate through the list to find the matching order
+    for i, order in enumerate(self.orders):
+      if order.order_id == order_id:
+  
+        # Convert boolean back to string to match current Order model definition
+        order.served = "true" if is_served else ""
+        
+        # Trigger an update for the orders list so the UI refreshes
+        self.orders = self.orders
+        break
 
   @rx.event
   def cancel_timeout(self):

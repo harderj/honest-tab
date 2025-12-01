@@ -117,7 +117,7 @@ def user_page() -> rx.Component:
               ),
               rx.flex(
                 rx.dialog.close(
-                  rx.button("Register", type="submit", size=default_button_size)
+                  rx.button("Register", type="submit", size=default_button_text_size)
                 ), 
                 rx.dialog.close(rx.button(f"Cancel")),
                 spacing="3",
@@ -630,7 +630,13 @@ def admin_dinner() -> rx.Component:
       rx.table.cell(signup.receiver),
       rx.table.cell(signup.diet),
       rx.table.cell(signup.allergies),
-      rx.table.cell(signup.comment)
+      rx.table.cell(signup.comment),
+      rx.table.cell(
+        rx.checkbox(
+          checked=signup.served == "true",
+          on_change=lambda val: State.toggle_served(signup.order_id, val)
+        )
+      )
     )
 
   return rx.container(rx.center(
@@ -656,6 +662,7 @@ def admin_dinner() -> rx.Component:
             rx.table.column_header_cell("Diet"),
             rx.table.column_header_cell("Allergies"),
             rx.table.column_header_cell("Volunteer"),
+            rx.table.column_header_cell("Served?"),
           )
         ),
         rx.table.body(
@@ -673,7 +680,13 @@ def admin_breakfast() -> rx.Component:
       rx.table.cell(signup.time),
       rx.table.cell(signup.receiver),
       rx.table.cell(signup.diet),
-      rx.table.cell(signup.allergies)
+      rx.table.cell(signup.allergies),
+      rx.table.cell(
+        rx.checkbox(
+          checked=signup.served == "true",
+          on_change=lambda val: State.toggle_served(signup.order_id, val)
+        )
+      )
     )
 
   return rx.container(rx.center(
@@ -687,7 +700,8 @@ def admin_breakfast() -> rx.Component:
               rx.table.column_header_cell("Time"),
               rx.table.column_header_cell("Name"),
               rx.table.column_header_cell("Menu item"),
-              rx.table.column_header_cell("Allergies")
+              rx.table.column_header_cell("Allergies"),
+              rx.table.column_header_cell("Served?")
             )
           ),
           rx.table.body(
