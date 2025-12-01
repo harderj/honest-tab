@@ -117,7 +117,7 @@ def user_page() -> rx.Component:
               ),
               rx.flex(
                 rx.dialog.close(
-                  rx.button("Register", type="submit", size=default_button_size)
+                  rx.button("Register", type="submit", size=default_button_text_size)
                 ), 
                 rx.dialog.close(rx.button(f"Cancel")),
                 spacing="3",
@@ -475,7 +475,7 @@ def breakfast_signup_page() -> rx.Component:
               rx.foreach(
                 [str(x) for x in BreakfastMenuItem],
                 lambda item: rx.select.item(
-                  f"{item} ({State.admin_data.get(item + '_price', '3.0')}€)",
+                  f"{item} ({State.admin_data[item + "_price"]}€)",
                   value=item
                 )
               )
@@ -567,22 +567,12 @@ def admin() -> rx.Component:
   return rx.container(rx.center(
     rx.vstack(
       rx.heading(f"Admin", size=default_heading_size),
-      rx.hstack(
-        rx.button(
-            rx.icon("refresh-cw"),
-            rx.text("Reload", size=default_button_text_size),
-            on_click=State.reload_sheet_data,
-            color_scheme="green",
-            size=default_button_size
-        ),
-        # NEW: CSV Download Button
-        rx.button(
-            rx.icon("download"),
-            rx.text("Download CSV", size=default_button_text_size),
-            on_click=State.download_csv,
-            color_scheme="orange",
-            size=default_button_size
-        ),
+      rx.button(
+        rx.icon("refresh-cw"),
+        rx.text("Reload", size=default_button_text_size),
+        on_click=State.reload_sheet_data,
+        color_scheme="green",
+        size=default_button_size
       ),
       rx.button(
         rx.text("Dinner", size=default_button_text_size),
@@ -641,11 +631,10 @@ def admin_dinner() -> rx.Component:
       rx.table.cell(signup.diet),
       rx.table.cell(signup.allergies),
       rx.table.cell(signup.comment),
-      # NEW: Checkbox for "Served"
       rx.table.cell(
         rx.checkbox(
-            checked=signup.served,
-            on_change=lambda val: State.toggle_served(signup.id, val)
+          checked=signup.served == "true",
+          on_change=lambda val: State.toggle_served(signup.order_id, val)
         )
       )
     )
@@ -673,7 +662,7 @@ def admin_dinner() -> rx.Component:
             rx.table.column_header_cell("Diet"),
             rx.table.column_header_cell("Allergies"),
             rx.table.column_header_cell("Volunteer"),
-            rx.table.column_header_cell("Served?"), # New Header
+            rx.table.column_header_cell("Served?"),
           )
         ),
         rx.table.body(
@@ -692,11 +681,10 @@ def admin_breakfast() -> rx.Component:
       rx.table.cell(signup.receiver),
       rx.table.cell(signup.diet),
       rx.table.cell(signup.allergies),
-      # NEW: Checkbox for "Served"
       rx.table.cell(
         rx.checkbox(
-            checked=signup.served,
-            on_change=lambda val: State.toggle_served(signup.id, val)
+          checked=signup.served == "true",
+          on_change=lambda val: State.toggle_served(signup.order_id, val)
         )
       )
     )
@@ -713,7 +701,7 @@ def admin_breakfast() -> rx.Component:
               rx.table.column_header_cell("Name"),
               rx.table.column_header_cell("Menu item"),
               rx.table.column_header_cell("Allergies"),
-              rx.table.column_header_cell("Served?") # New Header
+              rx.table.column_header_cell("Served?")
             )
           ),
           rx.table.body(
